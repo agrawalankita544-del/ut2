@@ -1035,7 +1035,7 @@ class Component extends DCLogic {
           aria: it.id === 'comm' ? 'Commission Link: get your commission link' : it.id === 'copy' ? 'Copy product link' : it.id === 'dl' ? 'Download photos' : 'Share product link on ' + it.label,
           go: function () {
             if (it.id === 'comm') { self.setState({ view: 'created3', mode: 'A', copied: false, from: 'share', prog: 0, shim: false }); self.startVid(); self.runFill(); }
-            else if (it.id === 'copy') self.setState(self.toastP('Product link copied'));
+            else if (it.id === 'copy') { self.setState(self.toastP('Product link copied')); if (!self.st().eduDone) { self.primeVid(); self._cf = (self._cf || 0) + 1; var cf = self._cf; setTimeout(function () { if (self._cf !== cf || self.st().view !== 'share' || self.st().eduDone) return; self.setState({ eduDone: true }); self.runReturnFtue(); }, 550); } }
             else if (it.id === 'dl') self.setState(self.toastP('Photos saved to your gallery'));
             else if (it.id === 'more') self.setState({ view: 'os', osFrom: 'share' });
             else self.setState(self.toastP('Opens ' + it.label + ' with the product link'));
